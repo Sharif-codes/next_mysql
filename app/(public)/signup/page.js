@@ -1,6 +1,4 @@
 "use client";
-
-
 import { useAuth } from "@/app/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

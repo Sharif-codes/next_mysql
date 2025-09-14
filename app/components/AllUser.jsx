@@ -1,18 +1,8 @@
-'use client'
-import React, { useTransition } from 'react';
-import toast from 'react-hot-toast';
+
+import DeleteUser from './DeleteUser';
 
 const AllUser = ({ users, deleteUser }) => {
-    const [isPending, startTransition] = useTransition();
-
-    const handleDelete = (formData) => {
-        startTransition(async () => {
-            await deleteUser(formData); // ✅ call server action
-             location.reload()
-            toast.success("User deleted!"); // ✅ show toast on client
-           
-        });
-    };
+    
 
     return (
         <table className="w-full text-center" >
@@ -33,17 +23,9 @@ const AllUser = ({ users, deleteUser }) => {
                     <td>{user?.gender}</td>
                     <td>{new Date(user?.date_of_birth).toLocaleDateString()}</td>
                     <td>{new Date(user?.created_at).toLocaleString()}</td>
-                    <td>
-                        <form action={handleDelete}>
-                            <input type="hidden" name="email" value={user?.email} />
-                            <button
-                                disabled={isPending}
-                                type="submit"
-                                className="bg-red-500 px-3 py-1 rounded mt-4"
-                            >
-                                Delete
-                            </button>
-                        </form>
+                    <td className='flex gap-2 justify-center'>
+                        <DeleteUser user={user} deleteUser={deleteUser}></DeleteUser>
+                        <button className="bg-green-500 px-3 py-1 rounded mt-4">update</button>
                     </td>
                 </tr>)
                 )}
